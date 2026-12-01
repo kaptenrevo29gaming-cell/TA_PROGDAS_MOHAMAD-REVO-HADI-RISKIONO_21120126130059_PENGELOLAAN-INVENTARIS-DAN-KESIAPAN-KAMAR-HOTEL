@@ -55,8 +55,10 @@ Proyek ini menerapkan materi dari modul praktikum Pemrograman Dasar sebagai beri
 **python gui.py**
 
 # Pengembang
-Mohamad Revo Hadi Riskiono 
-NIM: 21120126130059  
-Asisten Tugas Akhir: Habib Mukhlis Triatmojo
-Teknik Komputer  
+
+Nama: Mohamad Revo Hadi Riskiono  
+NIM: 21120126130059
+
+Asisten Tugas Akhir: Habib Mukhlis Triatmojo  
+Program Studi: Teknik Komputer 
 Universitas Diponegoro
