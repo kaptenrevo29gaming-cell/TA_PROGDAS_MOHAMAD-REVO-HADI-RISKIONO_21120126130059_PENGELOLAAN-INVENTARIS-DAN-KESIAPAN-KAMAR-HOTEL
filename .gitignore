@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+
+venv/
+.venv/
+env/
+
+*.tmp
+*.log
+
+.vscode/
+
+build/
+dist/
+*.spec
