@@ -1,8 +1,8 @@
-# Hotel Inventory & Room Readiness System
+# Pengelolaan Inventaris dan Kesiapan Kamar Hotel
 # Tugas Akhir Praktikum Pemrograman Dasar
 
 # Deskripsi
-Hotel Inventory & Room Readiness System merupakan aplikasi berbasis GUI yang dikembangkan menggunakan Python dan Tkinter untuk membantu pengelolaan inventaris perlengkapan serta pemantauan kesiapan kamar hotel. Aplikasi ini dirancang untuk mengelola 20 kamar hotel bernomor 101 hingga 120. Sistem mencakup pengelolaan stok perlengkapan, check-in, check-out, laundry, dan penyiapan kamar.
+Pengelolaan Inventaris dan Kesiapan Kamar Hotel merupakan aplikasi berbasis GUI yang dikembangkan menggunakan Python dan Tkinter untuk membantu pengelolaan inventaris perlengkapan serta pemantauan kesiapan kamar hotel. Aplikasi ini dirancang untuk mengelola 20 kamar hotel bernomor 101 hingga 120. Sistem mencakup pengelolaan stok perlengkapan, check-in, check-out, laundry, dan penyiapan kamar.
 
 # Fitur
 - Dashboard status kamar hotel.
@@ -38,7 +38,7 @@ Proyek ini menerapkan materi dari modul praktikum Pemrograman Dasar sebagai beri
 3. Modul III: Perulangan  
    Digunakan untuk mengelola daftar kamar hotel dan melakukan proses pemeriksaan atau pembaruan data inventaris secara berulang.
 
-4. Modul IV: Function dan Method
+4. Modul IV: Function dan Method  
    Digunakan untuk memisahkan proses program ke dalam fungsi dan method, seperti pencarian kamar, pengelolaan stok, check-in, check-out, dan persiapan kamar.
 
 5. Modul V: Object Oriented Programming I  
