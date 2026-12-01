@@ -32,7 +32,7 @@ Proyek ini menerapkan materi dari modul praktikum Pemrograman Dasar sebagai beri
 1. Modul I: Variabel, Tipe Data, dan Array  
    Digunakan untuk menyimpan dan mengelola data kamar, jumlah tamu, serta stok barang inventaris.
 
-2. Modul II: Pengkondisian
+2. Modul II: Pengkondisian  
    Digunakan untuk memeriksa status kamar, ketersediaan stok, serta menentukan apakah proses check-in, check-out, dan persiapan kamar dapat dilakukan.
 
 3. Modul III: Perulangan  
@@ -44,7 +44,7 @@ Proyek ini menerapkan materi dari modul praktikum Pemrograman Dasar sebagai beri
 5. Modul V: Object Oriented Programming I  
    Digunakan untuk menerapkan konsep pemrograman berorientasi objek melalui class `Barang`, `Kamar`, dan `Inventaris`.
 
-6. Modul VIII: GUI Programming 
+6. Modul VIII: GUI Programming  
    Digunakan untuk membangun antarmuka aplikasi berbasis desktop menggunakan Tkinter.
 
 # Cara Menjalankan
