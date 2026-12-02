@@ -2,7 +2,7 @@
 # Tugas Akhir Praktikum Pemrograman Dasar
 
 # Deskripsi
-Pengelolaan Inventaris dan Kesiapan Kamar Hotel merupakan aplikasi berbasis GUI yang dikembangkan menggunakan Python dan Tkinter untuk membantu pengelolaan inventaris perlengkapan serta pemantauan kesiapan kamar hotel. Aplikasi ini dirancang untuk mengelola 20 kamar hotel bernomor 101 hingga 120. Sistem mencakup pengelolaan stok perlengkapan, check-in, check-out, laundry, dan penyiapan kamar.
+Pengelolaan Inventaris dan Kesiapan Kamar Hotel merupakan aplikasi berbasis GUI yang dikembangkan menggunakan Python dan Tkinter untuk membantu pengelolaan inventaris perlengkapan serta pemantauan kesiapan kamar hotel. Aplikasi ini dirancang untuk mengelola daftar kamar hotel yang bisa di-input oleh tim lobby. Sistem mencakup pengelolaan stok perlengkapan, check-in, check-out, laundry, dan penyiapan kamar.
 
 # Fitur
 - Dashboard status kamar hotel.
