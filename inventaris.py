@@ -1,3 +1,4 @@
+
 from barang import Barang
 from kamar import Kamar
 
@@ -27,10 +28,8 @@ class Inventaris:
             Barang("Roti Aoka", False, jumlah_awal[5])
         )
 
-        nomor = 101
-        while nomor <= 120:
-            self.kamar.append(Kamar(nomor))
-            nomor += 1
+        # Kamar tidak dibuat otomatis.
+        # Kamar ditambahkan melalui halaman Data Kamar.
 
     def cari_barang(self, nama):
         for barang in self.barang:
@@ -43,6 +42,36 @@ class Inventaris:
             if kamar.nomor == nomor:
                 return kamar
         return None
+
+    def tambah_kamar(self, nomor):
+        if nomor <= 0:
+            return False
+
+        # Memastikan nomor kamar belum terdaftar.
+        if self.cari_kamar(nomor) is not None:
+            return False
+
+        kamar_baru = Kamar(nomor)
+        self.kamar.append(kamar_baru)
+
+        return True
+
+    def hapus_kamar(self, nomor):
+        kamar = self.cari_kamar(nomor)
+
+        if kamar is None:
+            return False
+
+        # Kamar hanya boleh dihapus jika siap disewakan.
+        if kamar.status != "Siap disewakan":
+            return False
+
+        if kamar.jumlah_tamu != 0:
+            return False
+
+        self.kamar.remove(kamar)
+
+        return True
 
     def check_in(self, nomor, jumlah_tamu):
         kamar = self.cari_kamar(nomor)
@@ -86,7 +115,7 @@ class Inventaris:
             print("Stok roti Aoka tidak mencukupi.")
             return False
 
-        # Jika semua stok cukup, baru lakukan perubahan
+        # Semua stok sudah diperiksa, baru digunakan.
         handuk.gunakan(jumlah_tamu)
         bedcover.gunakan(1)
         nampan.gunakan(1)
@@ -98,7 +127,10 @@ class Inventaris:
         kamar.check_in(jumlah_tamu)
 
         print("Check-in berhasil.")
-        print("Kamar", nomor, "sedang disewa oleh", jumlah_tamu, "tamu.")
+        print(
+            "Kamar", nomor,
+            "sedang disewa oleh", jumlah_tamu, "tamu."
+        )
 
         return True
 
@@ -149,14 +181,13 @@ class Inventaris:
 
         bedcover = self.cari_barang("Bedcover")
 
-        # Pastikan bedcover bersih tersedia
         if bedcover.jumlah_tersedia() < 1:
             print("Stok bedcover bersih tidak mencukupi.")
             return False
 
         # Lobby mengonfirmasi kunci telah dikembalikan.
         # OB telah membersihkan kamar dan mengganti coverbed.
-        # Stok bedcover baru digunakan saat check-in.
+        # Bedcover digunakan saat check-in, bukan saat penyiapan.
 
         kamar.selesai_disiapkan()
 
@@ -171,17 +202,22 @@ class Inventaris:
 
         if barang is None:
             print("Nama barang tidak ditemukan.")
-            return
+            return False
 
         barang.tambah_stok(jumlah)
+
         print("Stok", barang.nama, "berhasil ditambahkan.")
+
+        return True
 
     def tampilkan_stok(self):
         print("\n===== DATA INVENTARIS =====")
+
         for barang in self.barang:
             barang.tampilkan_stok()
 
     def tampilkan_kamar(self):
         print("\n===== DATA KAMAR =====")
+
         for kamar in self.kamar:
             kamar.tampilkan_data()

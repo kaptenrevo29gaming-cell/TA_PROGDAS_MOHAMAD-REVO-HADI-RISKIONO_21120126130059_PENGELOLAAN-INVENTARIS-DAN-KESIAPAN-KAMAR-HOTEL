@@ -249,13 +249,112 @@ class AplikasiHotel:
                 )
             )
 
+
     def tampilkan_kamar(self):
         self.bersihkan_area()
         self.buat_judul_halaman(
             "Data Kamar",
-            "Daftar seluruh kamar hotel nomor 101 sampai 120"
+            "Tambah atau hapus kamar hotel secara manual"
         )
 
+        # Panel input nomor kamar
+        panel = tk.Frame(
+            self.area_utama,
+            bg="white",
+            padx=20,
+            pady=15
+        )
+        panel.pack(
+            fill="x",
+            padx=25,
+            pady=(0, 15)
+        )
+
+        tk.Label(
+            panel,
+            text="Nomor Kamar",
+            bg="white",
+            fg=self.warna_teks,
+            font=("Arial", 10)
+        ).grid(
+            row=0,
+            column=0,
+            sticky="w",
+            padx=5,
+            pady=5
+        )
+
+        self.input_nomor_kamar_baru = tk.Entry(
+            panel,
+            width=23,
+            font=("Arial", 11)
+        )
+        self.input_nomor_kamar_baru.grid(
+            row=0,
+            column=1,
+            padx=10,
+            pady=5
+        )
+
+        # Tombol tambah kamar
+        tombol_tambah = tk.Button(
+            panel,
+            text="Tambah Kamar",
+            command=self.proses_tambah_kamar,
+            bg=self.warna_utama,
+            fg="white",
+            relief="flat",
+            padx=15,
+            pady=8,
+            cursor="hand2"
+        )
+        tombol_tambah.grid(
+            row=1,
+            column=0,
+            sticky="ew",
+            padx=5,
+            pady=(10, 5)
+        )
+
+        # Tombol hapus kamar
+        tombol_hapus = tk.Button(
+            panel,
+            text="Hapus Kamar",
+            command=self.proses_hapus_kamar,
+            bg="#dc2626",
+            fg="white",
+            relief="flat",
+            padx=15,
+            pady=8,
+            cursor="hand2"
+        )
+        tombol_hapus.grid(
+            row=1,
+            column=1,
+            sticky="ew",
+            padx=5,
+            pady=(10, 5)
+        )
+
+        tk.Label(
+            panel,
+            text=(
+                "Kamar hanya dapat dihapus jika statusnya "
+                "'Siap disewakan' dan tidak sedang ditempati."
+            ),
+            bg="white",
+            fg="#64748b",
+            font=("Arial", 9)
+        ).grid(
+            row=2,
+            column=0,
+            columnspan=2,
+            sticky="w",
+            padx=5,
+            pady=(8, 0)
+        )
+
+        # Tabel kamar yang sudah terdaftar
         tabel = self.buat_tabel(
             ("Nomor Kamar", "Status", "Jumlah Tamu"),
             200
@@ -271,6 +370,73 @@ class AplikasiHotel:
                     kamar.jumlah_tamu
                 )
             )
+
+    def proses_tambah_kamar(self):
+        teks_nomor = self.input_nomor_kamar_baru.get().strip()
+
+        try:
+            nomor = int(teks_nomor)
+
+            if nomor <= 0:
+                messagebox.showwarning(
+                    "Nomor Tidak Valid",
+                    "Nomor kamar harus berupa angka positif."
+                )
+                return
+
+        except ValueError:
+            messagebox.showwarning(
+                "Input Tidak Valid",
+                "Nomor kamar harus berupa angka."
+            )
+            return
+
+        berhasil = self.inventaris.tambah_kamar(nomor)
+
+        if berhasil:
+            messagebox.showinfo(
+                "Kamar Ditambahkan",
+                "Kamar {} berhasil ditambahkan.".format(nomor)
+            )
+
+            self.tampilkan_kamar()
+
+        else:
+            messagebox.showwarning(
+                "Kamar Tidak Ditambahkan",
+                "Nomor kamar sudah terdaftar atau tidak valid."
+            )
+
+    def proses_hapus_kamar(self):
+        teks_nomor = self.input_nomor_kamar_baru.get().strip()
+
+        try:
+            nomor = int(teks_nomor)
+
+        except ValueError:
+            messagebox.showwarning(
+                "Input Tidak Valid",
+                "Masukkan nomor kamar yang ingin dihapus."
+            )
+            return
+
+        berhasil = self.inventaris.hapus_kamar(nomor)
+
+        if berhasil:
+            messagebox.showinfo(
+                "Kamar Dihapus",
+                "Kamar {} berhasil dihapus dari data.".format(nomor)
+            )
+
+            self.tampilkan_kamar()
+
+        else:
+            messagebox.showwarning(
+                "Kamar Tidak Dapat Dihapus",
+                "Kamar tidak ditemukan atau masih memiliki aktivitas. "
+                "Hanya kamar yang siap disewakan yang dapat dihapus."
+            )
+
 
     def tampilkan_checkin(self):
         self.bersihkan_area()
