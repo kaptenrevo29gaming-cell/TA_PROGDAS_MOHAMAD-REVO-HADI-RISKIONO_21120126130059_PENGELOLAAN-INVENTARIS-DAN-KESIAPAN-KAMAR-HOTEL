@@ -154,11 +154,11 @@ class AplikasiHotel:
 
         return tabel
 
+
     def hitung_status_kamar(self):
         siap = 0
         disewa = 0
         perlu = 0
-        disiapkan = 0
 
         for kamar in self.inventaris.kamar:
             if kamar.status == "Siap disewakan":
@@ -167,10 +167,9 @@ class AplikasiHotel:
                 disewa += 1
             elif kamar.status == "Perlu disiapkan":
                 perlu += 1
-            elif kamar.status == "Sedang disiapkan":
-                disiapkan += 1
 
-        return siap, disewa, perlu, disiapkan
+        return siap, disewa, perlu
+
 
     def tampilkan_dashboard(self):
         self.bersihkan_area()
@@ -179,7 +178,8 @@ class AplikasiHotel:
             "Ringkasan kondisi kamar dan inventaris hotel"
         )
 
-        siap, disewa, perlu, disiapkan = self.hitung_status_kamar()
+        
+        siap, disewa, perlu = self.hitung_status_kamar()
 
         kartu = tk.Frame(
             self.area_utama,
@@ -190,9 +190,9 @@ class AplikasiHotel:
         data_kartu = [
             ("Kamar Siap", siap, "#16a34a"),
             ("Sedang Disewa", disewa, "#2563eb"),
-            ("Perlu Disiapkan", perlu, "#ea580c"),
-            ("Sedang Disiapkan", disiapkan, "#7c3aed")
-        ]
+            ("Perlu Disiapkan", perlu, "#ea580c")
+    ]
+
 
         for nama, jumlah, warna in data_kartu:
             kotak = tk.Frame(
