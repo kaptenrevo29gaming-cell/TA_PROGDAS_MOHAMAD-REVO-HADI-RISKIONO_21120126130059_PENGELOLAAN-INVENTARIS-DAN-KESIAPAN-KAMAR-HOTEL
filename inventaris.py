@@ -27,9 +27,9 @@ class Inventaris:
         self.barang.append(
             Barang("Roti Aoka", False, jumlah_awal[5])
         )
-
-        # Kamar tidak dibuat otomatis.
-        # Kamar ditambahkan melalui halaman Data Kamar.
+        # Membuat 20 kamar tetap dengan nomor 101 sampai 120.
+        for nomor in range(101, 121):
+            self.kamar.append(Kamar(nomor))
 
     def cari_barang(self, nama):
         for barang in self.barang:
@@ -43,35 +43,6 @@ class Inventaris:
                 return kamar
         return None
 
-    def tambah_kamar(self, nomor):
-        if nomor <= 0:
-            return False
-
-        # Memastikan nomor kamar belum terdaftar.
-        if self.cari_kamar(nomor) is not None:
-            return False
-
-        kamar_baru = Kamar(nomor)
-        self.kamar.append(kamar_baru)
-
-        return True
-
-    def hapus_kamar(self, nomor):
-        kamar = self.cari_kamar(nomor)
-
-        if kamar is None:
-            return False
-
-        # Kamar hanya boleh dihapus jika siap disewakan.
-        if kamar.status != "Siap disewakan":
-            return False
-
-        if kamar.jumlah_tamu != 0:
-            return False
-
-        self.kamar.remove(kamar)
-
-        return True
 
     def check_in(self, nomor, jumlah_tamu):
         kamar = self.cari_kamar(nomor)
